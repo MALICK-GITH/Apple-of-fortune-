@@ -181,6 +181,12 @@ p.description {
     filter: blur(8px);
 }
 
+.button-group {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
 button {
     width: 100%;
     padding: clamp(14px, 3vw, 18px) 0;
@@ -196,6 +202,13 @@ button {
     box-shadow: 0 20px 45px rgba(255, 76, 98, 0.22);
     z-index: 1;
     position: relative;
+}
+
+.secondary-button {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 }
 
 button:hover:not(:disabled) {

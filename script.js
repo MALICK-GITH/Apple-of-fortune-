@@ -1,6 +1,7 @@
 const icons = document.querySelectorAll('.icon');
 const resultElement = document.getElementById('result');
 const launchButton = document.getElementById('launchBtn');
+const resetButton = document.getElementById('resetBtn');
 const statusLine = document.querySelector('.status-line');
 
 const messages = [
@@ -60,6 +61,15 @@ function burstSparkles() {
     }
 }
 
+function resetPrediction() {
+    clearActiveIcon();
+    updateResult('En attente...');
+    updateStatus('Prêt à révéler votre résultat...');
+    if (launchButton) {
+        launchButton.disabled = false;
+    }
+}
+
 function startPrediction() {
     if (!launchButton || launchButton.disabled) {
         return;
@@ -98,6 +108,9 @@ function startPrediction() {
 window.addEventListener('DOMContentLoaded', () => {
     if (launchButton) {
         launchButton.addEventListener('click', startPrediction);
+    }
+    if (resetButton) {
+        resetButton.addEventListener('click', resetPrediction);
     }
     updateStatus('Appuyez sur LANCER pour découvrir votre destin.');
 });
